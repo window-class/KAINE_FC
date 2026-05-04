@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #f9fafb;
+}
+
+.dark body {
+  background-color: #111827;
+}
+
+.bubble-background {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -120px;
+  display: block;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 10%, transparent 11%),
+    radial-gradient(circle at 65% 72%, rgba(255, 255, 255, 0.28) 0 12%, transparent 13%),
+    rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.35),
+    0 0 22px rgba(34, 197, 94, 0.12);
+  filter: blur(0.2px);
+  mix-blend-mode: multiply;
+  animation-name: bubble-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.dark .bubble {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55) 0 10%, transparent 11%),
+    radial-gradient(circle at 65% 72%, rgba(255, 255, 255, 0.16) 0 12%, transparent 13%),
+    rgba(255, 255, 255, 0.08);
+  border-color: rgba(96, 165, 250, 0.18);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.2),
+    0 0 24px rgba(34, 197, 94, 0.1);
+  mix-blend-mode: screen;
+}
+
+@keyframes bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+
+  12% {
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translate3d(var(--bubble-drift), -55vh, 0) scale(1);
+  }
+
+  88% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bubble-end-drift), -112vh, 0) scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+    opacity: 0.18;
+  }
+}
