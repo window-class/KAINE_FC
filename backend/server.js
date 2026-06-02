@@ -15,7 +15,7 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
-  origin: process.env.NODE_ENV === 'development' ? 'http://localhost:5173' : 'your_production_url',
+  origin: process.env.NODE_ENV === 'development' ? 'http://localhost:5174' : 'your_production_url',
   credentials: true
 }));
 
